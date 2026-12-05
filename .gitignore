@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.bak
+*.bak.*
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+scratch/
+inbox/
+agent-inbox/
