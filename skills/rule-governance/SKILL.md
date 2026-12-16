@@ -15,6 +15,7 @@ Keep agent guidance light, accurate, and pro-initiative. Every permanent line co
 - **Treat stalled or overly cautious behavior as a rule signal.** When authorized work stalls, hedges, or over-asks, inspect active instructions, permissions, and raw task logs before blaming the model.
 - **Preserve existing initiative, quality, and author decision floors** and scope qualifiers (`"can"`, `"when asked"`, `"for X only"`, `"before release"`) when slimming.
 - **Prefer positive framing for rules and briefs.** Lead with the action, then its conditions and authorizer (`"push when the author or project rules authorize it"`); reserve hard prohibitions for real safety, privacy, credential, irreversible-action (publish/push/history), or verdict-integrity floors.
+- **Frame model profiles as work styles and brief cues, not fault lists.** Attach verification checks to task risks rather than model families, preserve full scope on explicit author assignments (reporting concrete blockers rather than narrowing or swapping), and replace vague `"bounded"` labels with explicit path or worktree ownership.
 
 ## 2. Progressive Disclosure & Tiering
 
@@ -37,7 +38,7 @@ Place every fact at the lowest-cost layer that still prevents mistakes:
 
 ## 4. Audit, Bounded Peer Review & Verification
 
-1. **Ground in real evidence first.** Inspect structured logs, diffs, or deliverables against known-good baselines — avoid raw substring greps that confuse line numbers with error codes. For broad behavior changes, pick representative prompts and record expected actions before editing.
+1. **Ground in real evidence first.** Inspect structured logs, diffs, or deliverables against known-good baselines — avoid raw substring greps that confuse line numbers with error codes. For broad behavior or routing changes, pick representative uncued prompts (e.g., dry-run dispatch probes) and record expected actions before editing.
 2. **Ensure exact recoverability.** Use Git where it captures prior state; for non-Git, untracked, or uncommitted config trees, save a private scoped backup **outside** any skill or rule discovery root (so backups are never loaded as duplicate skills).
-3. **For broad or risky rewrites,** run one bounded, read-only peer round (plus an optional pre-apply merged-draft check — see `multi-model-collab` if installed), asking: *"What can be deleted, merged, or simplified without losing behavior?"* Apply consolidated edits in one pass, and reopen only for concrete unresolved risk or author request.
+3. **For broad or risky rewrites,** run one bounded, read-only peer round (plus an optional pre-apply merged-draft check — see `multi-model-collab` if installed), asking: *"What can be deleted, merged, or simplified without losing behavior?"* For self-referential edits (model profiles or routing rules), favor an uninvolved model as editor and have a different family audit the applied diff for bias. Apply consolidated edits in one pass, and reopen only for concrete unresolved risk or author request.
 4. **Verify statically & behaviorally, then close cleanly.** Check affected links, anchors, frontmatter, mirror byte-parity (if synced across hosts), and live commands. After major behavior or trigger edits, rerun 1–2 representative prompts (including should-fire and should-not-fire prompts for trigger edits) in fresh sessions under comparable settings. End with a short list of **moved / merged / dropped**, note any permission, security, or credential changes for the author to apply, and report anything left unverified.

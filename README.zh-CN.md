@@ -20,7 +20,7 @@
 | **直接给鱼** *（开箱即用）* | [`rule-governance`](skills/rule-governance/SKILL.md) | 删行测试、三级渐进披露、正向动作优先表述、限定词保护与新窗抽测 | 审计或瘦身 `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`、技能触发词、工具索引与记忆 |
 | **授人以渔** *（互动工作坊）* | [`collab-architect`](skills/collab-architect/SKILL.md) | 分阶段诊断瓶颈、选最小可行拓扑、共创极简契约、消融清单与反例练习 | 从零搭建多模型协作流、重设角色/交接、理解*为什么*精简规则优于禁令墙 |
 
-作为跨宿主便携约定，所有 `SKILL.md` 的 YAML frontmatter **仅保留 `name` 与 `description`**（Agent Skills 规范亦允许可选字段），使用英文编写以兼顾跨模型一致性与 token 效率，正文字数控制在 ~780–875 词，除硬安全底线外 `never / always / must` 密度接近零。
+作为跨宿主便携约定，所有 `SKILL.md` 的 YAML frontmatter **仅保留 `name` 与 `description`**（Agent Skills 规范亦允许可选字段），使用英文编写以兼顾跨模型一致性与 token 效率，正文字数控制在 ~780–950 词，除硬安全底线外 `never / always / must` 密度接近零。
 
 ---
 
@@ -42,7 +42,7 @@ flowchart LR
 
 - **Stage 1 独立盲审**：各评审在隔离环境下查看同一份中性事实，降低受他人结论锚定的风险。
 - **内置减法机制**：每份简报必问 *“在不丢失必要行为的前提下，还能删掉、合并或简化什么？”*
-- **Stage 2 落盘前复核**：1 位评审在**修改线上文件之前**核对合并草案（4 轮治理评审 + 1 轮独立技能自审 = 5/5 均拦下真实合成缺陷）。完整**虚构**端到端演练见 [synthetic-two-stage-walkthrough.md](./examples/synthetic-two-stage-walkthrough.md)。
+- **Stage 2 落盘前复核**：在**修改线上文件之前**核对合并草案（5 轮治理评审 + 1 轮独立技能自审 = 6/6 均拦下真实合成缺陷）。完整**虚构**端到端演练见 [synthetic-two-stage-walkthrough.md](./examples/synthetic-two-stage-walkthrough.md)。
 
 ---
 
@@ -51,7 +51,7 @@ flowchart LR
 公开研究为设计提供方向启发；轮次上限与信箱交接等具体做法来自一线实战观察。
 
 - **公开研究（[完整摘要与边界](docs/EMPIRICAL-BASIS.md)）**：260 组受控实验中，相对单代理基线的极端变化区间为 `+80.8%` 到 `−70.0%`（[arXiv:2512.08296](https://arxiv.org/abs/2512.08296)）；基于 `1,600+` 条轨迹的 `14` 类失败模式分类法（[MAST, arXiv:2503.13657](https://arxiv.org/abs/2503.13657)）；仓库上下文文件平均推高推理成本 `>20%` 且总体未提升任务成功率（[arXiv:2602.11988](https://arxiv.org/abs/2602.11988)）；以**普通对话**为分母时，orchestrator-worker 约 `~15×` token、单自主代理约 `~4×`（[Anthropic](https://www.anthropic.com/research/multi-agent-research-system)）。
-- **脱敏实战案例（[规范指标与边界见 CASE-STUDIES.zh-CN.md](docs/CASE-STUDIES.zh-CN.md)）**：8 组一线观察，覆盖旗舰巡检 `93%` 空转、低配额告警后改标 `FAIL`、169 词“单行怪兽”、反禁令文档禁用词密度反差（`never`/`do not`）、Tier 2 与 worker `0%` 读取率、无上限复审死循环、带边界标注的 `n=1` 压缩词例，以及纯视觉静态评审盲区。
+- **脱敏实战案例（[规范指标与边界见 CASE-STUDIES.zh-CN.md](docs/CASE-STUDIES.zh-CN.md)）**：9 组一线观察，覆盖旗舰巡检 `93%` 空转、低配额告警后改标 `FAIL`、169 词“单行怪兽”、反禁令文档禁用词密度反差（`never`/`do not`）、Tier 2 与 worker `0%` 读取率、无上限复审死循环、带边界标注的 `n=1` 压缩词例、纯视觉静态评审盲区，以及“模型批判会”式画像导致擅自缩水/改派作者显式指派。
 
 ---
 

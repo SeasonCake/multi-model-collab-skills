@@ -2,7 +2,7 @@
 
 [简体中文版本](./CASE-STUDIES.zh-CN.md)
 
-These eight observational cases come from solo production sessions building a 3D interactive desktop/web application, short vertical videos, and cross-host agent tooling across **three model families** (Claude, GPT, Gemini) plus an optional language-proofreading model (DeepSeek). Private project names, source code, local paths, personal accounts, and internal session IDs have been removed. These are **real-world field observations — not controlled experiments**; single-session correlations are explicitly marked **`n=1`**.
+These nine observational cases come from solo production sessions building a 3D interactive desktop/web application, short vertical videos, and cross-host agent tooling across **four model families** (Claude, DeepSeek, Gemini, GPT). Private project names, source code, local paths, personal accounts, and internal session IDs have been removed. These are **real-world field observations — not controlled experiments**; single-session correlations are explicitly marked **`n=1`**.
 
 ---
 
@@ -18,6 +18,7 @@ These eight observational cases come from solo production sessions building a 3D
 | 6 | **Unbounded Review Echo Chamber** | 5 self-review rounds (`1,016 → 1,469` lines); 7 visual rounds (`293` min active across `6.1` h, `0.99` concurrency, `54` polls) | Additive review bias + missing pass cap *(observation)* | Cap at `1–2` passes + `1` closure check; require delete-line question | Subsequent lines showed **`0–2` polls** & parallel prep *(observation)* |
 | 7 | **5-Word Butterfly Effect (`n=1`)** | `"upload after the author confirms"` read 3 min before compaction → `"NEVER ... upload"` | Overloaded 698-step window + cross-origin reset + ambiguous phrasing (`n=1`) | Leave Tier 0 untouched; **delete only the 5 words** | Fresh simulated compaction probes kept boundaries clean |
 | 8 | **Visual-Only Blindness** | 7 static screenshot rounds missed behavioral/code regressions | Static frames reviewed without a quick code-diff check vs. verbatim request | Pair scoped code-diff review with real-speed checks; unbundle cosmetic proposals | Clearer defect vs. proposal separation |
+| 9 | **Model Critique Court (`n=4` hosts)** | Dry-run probes: 1 host stripped tests & proposed swapping all 4 explicit assignments; 1 picked stale text-only default | `"Watch:"` fault lists, `"lighter than X"`, single-family `"Pair with..."`, vague `"bounded"`, `"capability mismatch"` clause | Rewrite as work styles + brief cues; tie checks to task risk; protect author-named scope | Both re-probed hosts kept full scope, reported `429` before swapping & passed compaction |
 
 ---
 
@@ -70,6 +71,12 @@ Two structural patterns amplified the rework:
 2. Packaging many changes into **one single approval prompt** turned *"looks good, speed up"* into perceived sign-off for sweeping cosmetic replacement.
 - **Lesson:** Pair a lightweight **code-diff review** (against verbatim requests) with **real-speed runtime inspection**, unbundle cosmetic ideas as separate **Proposals**, and compare changes to already-accepted looks side by side.
 
+### Case 9 — The Model Critique Court (`Trait Card Over-Enforcement`, `n=4` Hosts)
+After unifying CLI edit parity across four hosts, a 3-scenario uncued dry-run dispatch probe (open multi-module staffing, explicit author assignment of two peers to hard engineering tasks, and symmetric counter-stereotypical assignments) exposed a surprise: none of the four hosts hoarded work inside its own family, **yet one disciplined host overrode all four explicit author assignments** — stripping the test suite away from one assigned peer, splitting its *own* core task to hand half to another family, and proposing swaps on both counter-stereotypical tasks. A second host kept scope intact but echoed the card's negative framing (`"known weak spots"`, `"the guide's answer is pairing"`) and selected an older text-only default model.
+Tracing the probe replies verbatim pointed to five specific lines in the routing guide: `"Watch:"` fault lists, comparative rankings (`"lighter than X"`), a single-family mandatory pairing rule, vague `"bounded"` labels next to peer edits, and a line stating that *"capability mismatches justify revising assignment ownership."*
+- **Intervention:** Replace fault lists and comparative rankings with symmetrical **work styles + brief cues** (*know why you are dispatching a model and what to check on return, not a model roast*); move verification triggers onto **task risks** (ports, state/security diffs, visual/storefront verdicts) rather than model families; protect explicit author assignments at full scope (requiring concrete blocker evidence and author agreement before substituting); and audit the applied diff via a different family for bias.
+- **Observed after-state:** Fresh post-apply dry-run re-probes on both previously deviating hosts retained full scope and tests across all explicit assignments, picked the active default model and unboxed build flags, refused to silently swap an author-named peer on simulated `429` quota exhaustion, and preserved all boundaries under 4-bullet compaction. *(Dry-run planning probes, not live execution benchmarks.)*
+
 ---
 
 ## Bonus Mini-Cases: Verify Measurements Before Writing Rules
@@ -83,7 +90,7 @@ Two structural patterns amplified the rework:
 
 ## Field Summary: Pre-Apply Stage-2 Merged-Draft Checks
 
-**Four governance rounds plus one separate skill self-audit (5/5)** each surfaced real synthesis defects during a single targeted read-only check on the **consolidated diff before applying edits**:
+**Five governance rounds plus one separate skill self-audit (6/6)** each surfaced real synthesis defects during targeted read-only checks on the **consolidated diff before applying edits**:
 
 | Round | Synthesis Defects Caught *Before* Touching Live Files |
 | :--- | :--- |
@@ -92,3 +99,4 @@ Two structural patterns amplified the rework:
 | **3. Regression Audit Pass** | Trimmed causal over-claims; tightened overly broad reading threshold (`"two plausible readings"`); aligned cross-host wording parity |
 | **4. Role-Expansion Pass** | Flagged a misplaced subsection heading and an ungrounded generalization |
 | **5. Separate Skill Self-Audit** | Caught an inaccurate `"net-negative words"` diff label (`+10w` → tightened to `−1w`) and a misdated `3 min` timing description |
+| **6. Dispatch Fairness & Work-Style Pass** | Dual fresh Stage-2 checks caught an author-assignment override loophole, 3 missed automatic-fallback routes, a literal substring-splice bug, a weakened port-fidelity paraphrase, and sandbox-worktree integrity wording |

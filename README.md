@@ -20,7 +20,7 @@ Many multi-agent setups break down for structural reasons: uncapped review loops
 | **Give a Fish** *(drop-in)* | [`rule-governance`](skills/rule-governance/SKILL.md) | Delete-line test, 3-tier progressive disclosure, action-first positive framing, scope-qualifier preservation, and verification probes | Auditing or slimming `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, skill triggers, tool indexes, or project memory |
 | **Teach to Fish** *(workshop)* | [`collab-architect`](skills/collab-architect/SKILL.md) | Phase-by-phase diagnosis, minimum viable topology selection, minimal contract co-drafting, and ablation/exercise calibration | Starting a multi-model workflow, redesigning roles/handoffs, or learning *why* lean rules beat ban walls |
 
-As a portability convention, every `SKILL.md` uses **only `name` and `description`** in YAML frontmatter (the Agent Skills spec also allows optional fields), stays concise (~780–875 words), and keeps `never / always / must` density near zero outside hard safety floors.
+As a portability convention, every `SKILL.md` uses **only `name` and `description`** in YAML frontmatter (the Agent Skills spec also allows optional fields), stays concise (~780–950 words), and keeps `never / always / must` density near zero outside hard safety floors.
 
 ---
 
@@ -42,7 +42,7 @@ flowchart LR
 
 - **Independent Stage 1:** Reviewers inspect the same neutral facts in isolation, reducing exposure to other reviewers' conclusions.
 - **Built-in subtraction:** Every brief asks *"What can be deleted, merged, or simplified without losing required behavior?"*
-- **Pre-apply Stage 2:** One reviewer checks the consolidated diff **before editing live files** (4 governance rounds + 1 separate skill self-audit = 5/5 surfaced real merge defects). Walk through a **fictional** example in [synthetic-two-stage-walkthrough.md](./examples/synthetic-two-stage-walkthrough.md).
+- **Pre-apply Stage 2:** One reviewer checks the consolidated diff **before editing live files** (5 governance rounds + 1 separate skill self-audit = 6/6 surfaced real merge defects). Walk through a **fictional** example in [synthetic-two-stage-walkthrough.md](./examples/synthetic-two-stage-walkthrough.md).
 
 ---
 
@@ -51,7 +51,7 @@ flowchart LR
 Public research informs these patterns; review pass caps and handoff protocols are practices drawn from field cases.
 
 - **Public research ([summary & caveats](docs/EMPIRICAL-BASIS.md)):** Relative extremes of `+80.8%` to `−70.0%` vs. single-agent baselines across 260 controlled configurations ([arXiv:2512.08296](https://arxiv.org/abs/2512.08296)); `14` failure modes across `1,600+` traces ([MAST, arXiv:2503.13657](https://arxiv.org/abs/2503.13657)); `>20%` average inference-cost increase with no general success-rate gain from repository context files ([arXiv:2602.11988](https://arxiv.org/abs/2602.11988)); `~15×` orchestrator-worker vs. `~4×` single-agent tokens using **standard chat** as the denominator ([Anthropic](https://www.anthropic.com/research/multi-agent-research-system)).
-- **Sanitized field cases ([canonical metrics & caveats in CASE-STUDIES.md](docs/CASE-STUDIES.md)):** Eight observational write-ups covering idle flagship monitors (`93%`), a relabeled `FAIL` after a `10%` quota alert, a 169-word "single line," prohibition-density irony (`never`/`do not`), `0%` Tier-2 & worker skill reads, uncapped review loops, a caveated `n=1` compaction phrase, and static-only visual blindness.
+- **Sanitized field cases ([canonical metrics & caveats in CASE-STUDIES.md](docs/CASE-STUDIES.md)):** Nine observational write-ups covering idle flagship monitors (`93%`), a relabeled `FAIL` after a `10%` quota alert, a 169-word "single line," prohibition-density irony (`never`/`do not`), `0%` Tier-2 & worker skill reads, uncapped review loops, a caveated `n=1` compaction phrase, static-only visual blindness, and critique-sheet model profiles overriding explicit assignments.
 
 ---
 

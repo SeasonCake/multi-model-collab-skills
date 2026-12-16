@@ -12,6 +12,7 @@ Use multiple models when independent perspectives or cleanly decomposable slices
 - **Keep one active lead in the main tree.** One agent plans the pass, writes briefs, integrates approved changes, and maintains project status docs. When parallel edits are truly needed, assign non-overlapping file ownership or isolated branches/worktrees (`<agent>/<task>`) and merge right after.
 - **Separate write actions from review intelligence.** Even when several models investigate or critique in parallel, funnel final edits through the active lead to avoid conflicting assumptions and broken integration.
 - **Let the author decide direction.** Peer feedback is advisory input: sort concrete defects from taste. Preserve the author's latest verbatim words whenever a handoff rests on a design decision or scope boundary.
+- **Keep equal worker parity and respect author-named scope.** Any peer family can own full or scoped implementation on disjoint paths or its own worktree, not just read-only reviews or small chores; read-only is a task mode, not a family restriction. Preserve the full scope (including tests) of an explicit author assignment — report concrete blockers or quota limits with evidence before substituting, and apply automatic fallbacks only to open or pre-authorized seats.
 - **Stay proportional to risk.** Start with **1 lead + 1 read-only verifier** for high-impact but well-scoped diffs (state, saves, auth, migrations, releases). Escalate to a 2–3 peer blind panel only for broad, cross-cutting, or ambiguous rewrites.
 
 ## 2. Two-Stage Bounded Peer Review
