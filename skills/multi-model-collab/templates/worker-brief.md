@@ -12,7 +12,7 @@
 > "<Exact author quote or concrete acceptance criteria>"
 
 ## Scope Distinction
-- **Prepare vs. Publish:** Prepare `<build / draft / report / patch>` locally. Wait for author confirmation before irreversible actions (`publish`, `push`, `delete`, spending) unless project rules explicitly authorize them.
+- **Prepare vs. Publish:** Prepare `<build / draft / report / patch>` locally. Leave irreversible actions (`publish`, `push`, `delete`, or spending real money, paid credits or assets with material value) to the lead, who asks only if neither the author nor project rules already authorize them. Routine use of free, non-redeemable in-game currency during authorized testing needs no separate approval.
 - **Extras Beyond Scope:** If you spot nice-to-have improvements outside this slice, log them under **Proposals** instead of applying them silently.
 
 ## Verification & Done Condition
